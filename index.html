@@ -3,56 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142e27">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="theme-color" content="#faf2e5">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>買いもの単価</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./app.js" defer></script>
 </head>
 <body>
   <header class="hero">
-    <div class="wrap">
-      <span class="brand">買いもの単価</span>
-      <h1>どっちがお得？</h1>
-      <p>値段と内容量を入れて、同じ単位で比べよう。</p>
+    <div class="wrap heading">
+      <img src="./assets/bunny.webp" width="100" height="112" alt="">
+      <h1>買いもの単価</h1>
     </div>
   </header>
   <main class="wrap">
+    <p id="quantity-help" class="hint">内容量は同じ単位で入力</p>
     <form id="comparison" aria-label="商品の単価比較">
-      <section class="controls">
-        <label for="basis">比較する単位</label>
-        <select id="basis">
-          <option value="weight">100 g あたり</option>
-          <option value="volume">100 mL あたり</option>
-          <option value="count">1 個あたり</option>
-        </select>
-      </section>
-      <div class="products" id="products"></div>
+      <div id="products" class="products"></div>
       <div class="actions">
-        <button type="submit">単価を比べる</button>
-        <button type="reset" class="secondary">クリア</button>
+        <button type="button" id="add">＋ 商品を追加</button>
+        <button type="reset">クリア</button>
       </div>
     </form>
-    <section class="result" aria-labelledby="result-title">
-      <h2 id="result-title">比較結果</h2>
-      <div id="output" role="status" aria-atomic="true">両方の商品の値段と内容量を入力してください。</div>
+    <section class="result" aria-label="比較結果">
+      <p id="summary" role="status">2商品以上の価格と内容量を入力してください。</p>
+      <ol id="ranking" aria-label="単価が安い順" hidden></ol>
     </section>
   </main>
   <template id="product-template">
-    <fieldset>
-      <legend></legend>
+    <section class="product">
+      <h2></h2>
       <div class="fields">
-        <label>値段（円）
-          <input data-field="price" type="number" inputmode="decimal" required min="0.01" max="1000000000" step="any" placeholder="例：298">
+        <label>価格（円）
+          <input data-field="price" type="number" inputmode="decimal" required min="0" max="1000000000" step="any">
         </label>
         <label>内容量
-          <input data-field="quantity" type="number" inputmode="decimal" required min="0.001" max="1000000000" step="any" placeholder="例：500">
-        </label>
-        <label>単位
-          <select data-field="unit"></select>
+          <input data-field="quantity" type="number" inputmode="decimal" required min="0.000001" max="1000000000" step="any" aria-describedby="quantity-help">
         </label>
       </div>
-    </fieldset>
+    </section>
   </template>
 </body>
 </html>

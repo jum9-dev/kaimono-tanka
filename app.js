@@ -1,69 +1,71 @@
 "use strict";
 
-const units = {
-  weight: { basis: 100, label: "100 g", options: [["g", 1], ["kg", 1000]] },
-  volume: { basis: 100, label: "100 mL", options: [["mL", 1], ["L", 1000]] },
-  count: { basis: 1, label: "1 個", options: [["個", 1]] },
-};
 const form = document.querySelector("#comparison");
-const basis = document.querySelector("#basis");
-const output = document.querySelector("#output");
-const initialMessage = output.textContent;
+const products = document.querySelector("#products");
 const template = document.querySelector("#product-template");
-const numberFormat = new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 2 });
+const addButton = document.querySelector("#add");
+const summary = document.querySelector("#summary");
+const ranking = document.querySelector("#ranking");
+const initialMessage = summary.textContent;
+const names = ["商品A", "商品B", "商品C", "商品D"];
+const formatter = new Intl.NumberFormat("ja-JP", { maximumSignificantDigits: 6 });
 
-const products = ["A", "B"].map((name) => {
+function addProduct() {
+  const name = names[products.children.length];
   const card = template.content.firstElementChild.cloneNode(true);
-  card.querySelector("legend").textContent = `商品 ${name}`;
-  document.querySelector("#products").append(card);
-  return {
-    name,
-    price: card.querySelector('[data-field="price"]'),
-    quantity: card.querySelector('[data-field="quantity"]'),
-    unit: card.querySelector('[data-field="unit"]'),
-  };
-});
+  const heading = card.querySelector("h2");
+  heading.id = `product-${products.children.length}`;
+  heading.textContent = name;
+  card.setAttribute("aria-labelledby", heading.id);
+  products.append(card);
+  addButton.disabled = products.children.length === names.length;
+  return card;
+}
 
-function updateUnits() {
-  const group = units[basis.value];
-  for (const { quantity, unit } of products) {
-    unit.replaceChildren(...group.options.map(([label, multiplier]) => new Option(label, multiplier)));
-    quantity.min = basis.value === "count" ? "1" : "0.001";
-    quantity.step = basis.value === "count" ? "1" : "any";
-    quantity.placeholder = basis.value === "count" ? "例：6" : "例：500";
+function isTied(a, b) {
+  return Math.abs(a - b) <= Number.EPSILON * Math.max(a, b) * 4;
+}
+
+function updateRanking() {
+  const entries = [];
+  for (const [index, card] of Array.from(products.children).entries()) {
+    const price = card.querySelector('[data-field="price"]');
+    const quantity = card.querySelector('[data-field="quantity"]');
+    if (price.validity.valid && quantity.validity.valid) {
+      entries.push({ name: names[index], rate: price.valueAsNumber / quantity.valueAsNumber });
+    }
   }
+  entries.sort((a, b) => a.rate - b.rate);
+  ranking.hidden = entries.length < 2;
+  if (ranking.hidden) {
+    summary.textContent = initialMessage;
+    ranking.replaceChildren();
+    return;
+  }
+
+  const winners = entries.filter(({ rate }) => isTied(rate, entries[0].rate));
+  const winnerNames = winners.map(({ name }) => name).join("、");
+  summary.textContent = winners.length === 1 ? `${winnerNames}が最安` : `${winnerNames}が同率で最安`;
+  ranking.replaceChildren(...entries.map(({ name, rate }) => {
+    const row = document.createElement("li");
+    const price = document.createElement("span");
+    price.textContent = `${formatter.format(rate)}円`;
+    row.append(name, price);
+    return row;
+  }));
 }
 
-function formatPrice(value) {
-  return value < 0.01 ? "0.01円未満" : `${numberFormat.format(value)}円`;
-}
-
-form.addEventListener("input", () => {
-  output.textContent = initialMessage;
+addButton.addEventListener("click", () => {
+  const card = addProduct();
+  card.querySelector("input").focus();
 });
-basis.addEventListener("change", updateUnits);
+form.addEventListener("input", updateRanking);
+form.addEventListener("submit", (event) => event.preventDefault());
 form.addEventListener("reset", () => {
-  queueMicrotask(() => {
-    updateUnits();
-    output.textContent = initialMessage;
-  });
+  while (products.children.length > 2) products.lastElementChild.remove();
+  addButton.disabled = false;
+  queueMicrotask(updateRanking);
 });
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const group = units[basis.value];
-  const [a, b] = products.map(({ price, quantity, unit }) =>
-    price.valueAsNumber * group.basis / (quantity.valueAsNumber * Number(unit.value)),
-  );
-  const difference = Math.abs(a - b);
-  const tied = difference <= Number.EPSILON * Math.max(a, b) * 4;
-  const summary = document.createElement("strong");
-  summary.textContent = tied
-    ? "同じ単価です"
-    : `商品 ${a < b ? "A" : "B"} がお得 · 差は ${formatPrice(difference)}`;
-  const details = document.createElement("p");
-  details.textContent = `${group.label} あたり · A ${formatPrice(a)} ／ B ${formatPrice(b)}`;
-  output.replaceChildren(summary, details);
-});
-
-updateUnits();
+addProduct();
+addProduct();
