@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142e27">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>買いもの単価</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <span class="brand">買いもの単価</span>
+      <h1>どっちがお得？</h1>
+      <p>値段と内容量を入れて、同じ単位で比べよう。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <form id="comparison" aria-label="商品の単価比較">
+      <section class="controls">
+        <label for="basis">比較する単位</label>
+        <select id="basis">
+          <option value="weight">100 g あたり</option>
+          <option value="volume">100 mL あたり</option>
+          <option value="count">1 個あたり</option>
+        </select>
+      </section>
+      <div class="products" id="products"></div>
+      <div class="actions">
+        <button type="submit">単価を比べる</button>
+        <button type="reset" class="secondary">クリア</button>
+      </div>
+    </form>
+    <section class="result" aria-labelledby="result-title">
+      <h2 id="result-title">比較結果</h2>
+      <div id="output" role="status" aria-atomic="true">両方の商品の値段と内容量を入力してください。</div>
+    </section>
+  </main>
+  <template id="product-template">
+    <fieldset>
+      <legend></legend>
+      <div class="fields">
+        <label>値段（円）
+          <input data-field="price" type="number" inputmode="decimal" required min="0.01" max="1000000000" step="any" placeholder="例：298">
+        </label>
+        <label>内容量
+          <input data-field="quantity" type="number" inputmode="decimal" required min="0.001" max="1000000000" step="any" placeholder="例：500">
+        </label>
+        <label>単位
+          <select data-field="unit"></select>
+        </label>
+      </div>
+    </fieldset>
+  </template>
+</body>
+</html>

@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+  line-height: 1.55;
+  color: #142e27;
+  background: #f6f4eb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(calc(100% - 32px), 700px); margin-inline: auto; }
+.hero {
+  color: #fffef4;
+  background: #142e27;
+  padding: 30px 0 34px;
+  border-bottom: 5px solid #d9e977;
+}
+.brand { font-size: .85rem; font-weight: 700; color: #d9e977; letter-spacing: .1em; }
+h1 { margin: 7px 0 4px; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.2; }
+.hero p { margin: 0; color: #e1e9d8; font-size: .95rem; }
+main { padding: 22px 0 max(24px, env(safe-area-inset-bottom)); }
+.controls { display: grid; gap: 6px; margin-bottom: 15px; }
+label, legend { font-weight: 700; }
+.products { display: grid; gap: 12px; }
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 5px 12px 13px;
+  border: 1px solid #c1cbbb;
+  border-radius: 14px;
+  background: #fffefa;
+}
+legend { padding: 0 6px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr minmax(64px, .65fr); gap: 8px; }
+.fields label { min-width: 0; font-size: .82rem; }
+input, select, button {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #87998a;
+  border-radius: 9px;
+  padding: 8px;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+  background: #fffefa;
+}
+.fields input, .fields select { display: block; margin-top: 4px; }
+.actions { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 16px; }
+button { cursor: pointer; font-weight: 700; background: #d9e977; border-color: #788c27; }
+button.secondary { background: transparent; }
+:focus-visible { outline: 3px solid #366f50; outline-offset: 2px; }
+.result { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: #e5ebdb; overflow-wrap: anywhere; }
+h2 { margin: 0 0 4px; font-size: .9rem; }
+.result strong { font-size: 1.15rem; }
+.result p { margin: 4px 0 0; }
+@media (min-width: 650px) {
+  .products { grid-template-columns: 1fr 1fr; }
+}
