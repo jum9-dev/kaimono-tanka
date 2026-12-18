@@ -37,7 +37,9 @@ main { padding: 16px 0 max(22px, env(safe-area-inset-bottom)); }
 .hint { text-align: center; margin: 4px 0 14px; font-size: 1rem; }
 .products { display: grid; gap: 10px; }
 .product { border: 1px solid #d5a397; border-radius: 17px; overflow: hidden; background: #fff8ee; }
-.product h2 { margin: 0; padding: 4px 12px; background: #efd1c8; font-size: 1.125rem; }
+.product-heading { padding: 4px 12px; background: #efd1c8; }
+.product-heading label { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+.product-heading input { font-size: 1rem; text-align: start; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 7px 12px 11px; }
 .fields label { display: grid; gap: 3px; font-size: .9rem; }
 input, button { min-height: 44px; color: inherit; font: inherit; }
@@ -64,4 +66,7 @@ button:disabled { opacity: .55; }
 #ranking { list-style: none; margin: 0; padding: 0; border-radius: 12px; overflow: hidden; }
 #ranking li { display: flex; justify-content: space-between; gap: 8px; padding: 7px 10px; background: #fff9ef; }
 #ranking li + li { border-top: 1px solid #e6c9bf; }
-#ranking span { text-align: end; font-variant-numeric: tabular-nums; }
+#ranking .result-name { min-width: 0; }
+#ranking li > :last-child { text-align: end; font-variant-numeric: tabular-nums; }
+#ranking .lowest { background: #f9e6be; }
+.crown { margin-inline-end: 6px; }

@@ -7,16 +7,16 @@ const addButton = document.querySelector("#add");
 const summary = document.querySelector("#summary");
 const ranking = document.querySelector("#ranking");
 const initialMessage = summary.textContent;
-const names = ["商品A", "商品B", "商品C", "商品D"];
+const names = ["A", "B", "C", "D"];
 const formatter = new Intl.NumberFormat("ja-JP", { maximumSignificantDigits: 6 });
 
 function addProduct() {
   const name = names[products.children.length];
   const card = template.content.firstElementChild.cloneNode(true);
-  const heading = card.querySelector("h2");
-  heading.id = `product-${products.children.length}`;
-  heading.textContent = name;
-  card.setAttribute("aria-labelledby", heading.id);
+  const nameInput = card.querySelector('[data-field="name"]');
+  nameInput.defaultValue = name;
+  nameInput.placeholder = name;
+  card.setAttribute("aria-label", `商品${name}`);
   products.append(card);
   addButton.disabled = products.children.length === names.length;
   return card;
@@ -32,10 +32,13 @@ function updateRanking() {
     const price = card.querySelector('[data-field="price"]');
     const quantity = card.querySelector('[data-field="quantity"]');
     if (price.validity.valid && quantity.validity.valid) {
-      entries.push({ name: names[index], rate: price.valueAsNumber / quantity.valueAsNumber });
+      const nameInput = card.querySelector('[data-field="name"]');
+      entries.push({
+        name: nameInput.value.trim() || names[index],
+        rate: price.valueAsNumber / quantity.valueAsNumber,
+      });
     }
   }
-  entries.sort((a, b) => a.rate - b.rate);
   ranking.hidden = entries.length < 2;
   if (ranking.hidden) {
     summary.textContent = initialMessage;
@@ -43,21 +46,34 @@ function updateRanking() {
     return;
   }
 
-  const winners = entries.filter(({ rate }) => isTied(rate, entries[0].rate));
+  const lowestRate = Math.min(...entries.map(({ rate }) => rate));
+  const winners = entries.filter(({ rate }) => isTied(rate, lowestRate));
   const winnerNames = winners.map(({ name }) => name).join("、");
   summary.textContent = winners.length === 1 ? `${winnerNames}が最安` : `${winnerNames}が同率で最安`;
   ranking.replaceChildren(...entries.map(({ name, rate }) => {
     const row = document.createElement("li");
     const price = document.createElement("span");
     price.textContent = `${formatter.format(rate)}円`;
-    row.append(name, price);
+    const label = document.createElement("span");
+    label.className = "result-name";
+    label.textContent = name;
+    if (isTied(rate, lowestRate)) {
+      row.classList.add("lowest");
+      const crown = document.createElement("span");
+      crown.className = "crown";
+      crown.setAttribute("role", "img");
+      crown.setAttribute("aria-label", "最安");
+      crown.textContent = "👑";
+      label.prepend(crown);
+    }
+    row.append(label, price);
     return row;
   }));
 }
 
 addButton.addEventListener("click", () => {
   const card = addProduct();
-  card.querySelector("input").focus();
+  card.querySelector('[data-field="price"]').focus();
 });
 form.addEventListener("input", updateRanking);
 form.addEventListener("submit", (event) => event.preventDefault());

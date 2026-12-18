@@ -27,12 +27,14 @@
     </form>
     <section class="result" aria-label="比較結果">
       <p id="summary" role="status">2商品以上の価格と内容量を入力してください。</p>
-      <ol id="ranking" aria-label="単価が安い順" hidden></ol>
+      <ol id="ranking" aria-label="商品A〜Dの単価" hidden></ol>
     </section>
   </main>
   <template id="product-template">
     <section class="product">
-      <h2></h2>
+      <div class="product-heading">
+        <label>商品名 <input data-field="name" type="text" autocomplete="off"></label>
+      </div>
       <div class="fields">
         <label>価格（円）
           <input data-field="price" type="number" inputmode="decimal" required min="0" max="1000000000" step="any">
