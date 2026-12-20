@@ -87,3 +87,4 @@ button:disabled { opacity: .55; }
 #ranking li > :last-child { text-align: end; font-variant-numeric: tabular-nums; }
 #ranking .lowest { background: #f9e6be; }
 .crown { margin-inline-end: 6px; }
+#offline-status { margin: 12px 0 0; text-align: center; font-size: .875rem; }

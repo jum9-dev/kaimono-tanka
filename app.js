@@ -85,3 +85,14 @@ form.addEventListener("reset", () => {
 
 addProduct();
 addProduct();
+
+if ("serviceWorker" in navigator) {
+  const offlineStatus = document.querySelector("#offline-status");
+  const showOfflineStatus = () => {
+    offlineStatus.hidden = !navigator.serviceWorker.controller;
+  };
+  navigator.serviceWorker.addEventListener("controllerchange", showOfflineStatus);
+  navigator.serviceWorker.register("./sw.js").then(showOfflineStatus).catch((error) => {
+    console.warn("オフライン機能を利用できません", error);
+  });
+}

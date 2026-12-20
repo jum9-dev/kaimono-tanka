@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf2e5">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <title>買いもの単価</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./app.js" defer></script>
@@ -29,6 +31,7 @@
       <p id="summary" role="status">2商品以上の価格と内容量を入力してください。</p>
       <ol id="ranking" aria-label="商品A〜Dの単価" hidden></ol>
     </section>
+    <p id="offline-status" role="status" hidden>オフラインでも使えます</p>
   </main>
   <template id="product-template">
     <section class="product">
